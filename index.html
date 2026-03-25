@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat Interface</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --text: #e2e8f0;
+  --accent: #22c55e;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  height: 100vh;
+}
+.sidebar {
+  width: 250px;
+  background: #020617;
+  padding: 10px;
+}
+.sidebar button {
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+.message {
+  margin-bottom: 15px;
+}
+.user { color: #38bdf8; }
+.bot { color: #facc15; }
+.input-area {
+  display: flex;
+  padding: 10px;
+  background: var(--panel);
+}
+input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+}
+button.send {
+  padding: 10px;
+  background: var(--accent);
+  border: none;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <button onclick="newChat()">+ New Chat</button>
+</div>
+
+<div class="chat">
+  <div class="messages" id="messages"></div>
+  <div class="input-area">
+    <input id="input" placeholder="Type a message..." />
+    <button class="send" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+let messagesDiv = document.getElementById("messages");
+let input = document.getElementById("input");
+
+function addMessage(text, sender) {
+  let div = document.createElement("div");
+  div.className = "message " + sender;
+  div.innerText = sender + ": " + text;
+  messagesDiv.appendChild(div);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function sendMessage() {
+  let text = input.value;
+  if (!text) return;
+  addMessage(text, "user");
+  input.value = "";
+  fakeAI(text);
+}
+
+function fakeAI(text) {
+  setTimeout(() => {
+    let response = "I am a demo AI. You said: " + text;
+    addMessage(response, "bot");
+  }, 1000);
+}
+
+function newChat() {
+  messagesDiv.innerHTML = "";
+}
+
+// Enter key
+input.addEventListener("keypress", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
